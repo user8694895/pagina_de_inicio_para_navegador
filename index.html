@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Tu página de inicio personal para guardar y abrir tus marcadores favoritos." />
+    <title>Mi inicio</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Mi inicio">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 11.5 12 4l8 7.5" />
+              <path d="M6.5 10.5V20h11v-9.5M10 20v-5h4v5" />
+            </svg>
+          </span>
+          <span>mi inicio</span>
+        </a>
+        <button class="button button-primary" id="add-bookmark" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          Añadir marcador
+        </button>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="page-title">
+          <p class="eyebrow" id="current-date"></p>
+          <h1 id="page-title">Tus páginas,<br /><span>a un clic.</span></h1>
+          <p class="hero-copy">Guarda tus sitios favoritos y vuelve a ellos cuando los necesites.</p>
+        </section>
+
+        <section class="bookmarks-section" aria-labelledby="bookmarks-title">
+          <div class="section-heading">
+            <div>
+              <h2 id="bookmarks-title">Marcadores</h2>
+              <p class="section-meta" id="bookmark-count">0 guardados</p>
+            </div>
+          </div>
+
+          <div class="bookmark-grid" id="bookmark-grid"></div>
+
+          <div class="empty-state" id="empty-state">
+            <div class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-3.8L6 21V4.5Z" />
+              </svg>
+            </div>
+            <h3>Aún no tienes marcadores</h3>
+            <p>Añade tu primer sitio y empieza a crear tu rincón de Internet.</p>
+            <button class="button button-secondary" id="empty-add" type="button">Añadir mi primer marcador</button>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span>Hecho para tu rincón de Internet.</span>
+        <span>Los marcadores se guardan solo en este navegador.</span>
+      </footer>
+    </div>
+
+    <dialog class="dialog" id="bookmark-dialog" aria-labelledby="dialog-title">
+      <form id="bookmark-form" novalidate>
+        <div class="dialog-header">
+          <div>
+            <p class="eyebrow">Tu próximo favorito</p>
+            <h2 id="dialog-title">Añadir marcador</h2>
+          </div>
+          <button class="icon-button" id="close-dialog" type="button" aria-label="Cerrar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="form-field">
+          <label for="bookmark-name">Nombre</label>
+          <input id="bookmark-name" name="name" type="text" placeholder="Mi sitio favorito" maxlength="80" autocomplete="off" required />
+        </div>
+
+        <div class="form-field">
+          <label for="bookmark-url">URL</label>
+          <input id="bookmark-url" name="url" type="text" inputmode="url" placeholder="https://ejemplo.com" autocomplete="off" required />
+          <small>Puedes escribirla con o sin https://</small>
+        </div>
+
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+
+        <div class="dialog-actions">
+          <button class="button button-secondary" id="cancel-button" type="button">Cancelar</button>
+          <button class="button button-primary" id="save-bookmark" type="submit">Guardar marcador</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
